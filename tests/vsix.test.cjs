@@ -41,9 +41,8 @@ test('VSIX: manifesto, temas e ausência de dependência Dark Modern', {
   const zip = await entries(path.resolve(process.env.VSIX_FILE));
   const manifest = zip.get('extension/package.json');
   assert(manifest, 'Manifesto ausente');
-  assert(manifest.equals(fs.readFileSync(path.join(repo, 'package.json'))));
+  assert(manifest.equals(fs.readFileSync(path.join(repo, 'package.json'))), 'Manifesto do VSIX diverge do workspace');
   const pkg = JSON.parse(manifest.toString('utf8'));
-  assert.equal(pkg.version, '2.3.6');
   for (const theme of pkg.contributes.themes) {
     const relative = theme.path.replace(/^\.\//, '');
     assert(!relative.includes('..') && !path.isAbsolute(relative));

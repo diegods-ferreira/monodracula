@@ -15,7 +15,7 @@ Os dois scripts foram preparados separadamente, sem migrar os scripts histórico
 
 `approved-themes.json` contém os dois objetos completos aprovados, hashes de origem e HEAD de referência. Isso evita perder cores/estilos ao reduzir o histórico. A presença ou ausência de propriedades semânticas também participa da igualdade. Não há modo automático de atualizar esse fixture: uma alteração visual futura exige aprovação e revisão explícita do baseline.
 
-`manifest.json` preserva o objeto e o SHA-256 do manifesto 2.3.6 com finais de linha normalizados para LF. `syntax-samples.json` preserva as seis fixtures pequenas já usadas (TypeScript, JavaScript, HTML, CSS, JSON e Markdown), extraídas do módulo de dados puro `primary-fill/fixtures.cjs`, inspecionado antes da leitura. A existência das fixtures não equivale a executar semantic highlighting.
+`manifest.json` preserva o objeto e o SHA-256 do manifesto com finais de linha normalizados para LF. O teste valida a versão como SemVer e substitui apenas o valor de `version` na raiz por um marcador antes de conferir o hash e o objeto. O manifesto empacotado é comparado byte a byte com o arquivo do workspace. `syntax-samples.json` preserva as seis fixtures pequenas já usadas (TypeScript, JavaScript, HTML, CSS, JSON e Markdown), extraídas do módulo de dados puro `primary-fill/fixtures.cjs`, inspecionado antes da leitura. A existência das fixtures não equivale a executar semantic highlighting.
 
 ## Execução
 
@@ -40,11 +40,11 @@ $env:CLEAN_VSIX = '1'
 node --test tests/vsix.test.cjs
 ```
 
-O gate exige a lista exata de entradas do VSIX 2.3.6, incluindo o aviso MIT dos arquivos derivados do VS Code. Para gerar e testar um pacote local sem dependências de runtime, use:
+O gate exige a lista exata de entradas do VSIX 2.3.7, incluindo o aviso MIT dos arquivos derivados do VS Code. Para gerar e testar um pacote local sem dependências de runtime, use:
 
 ```powershell
-npm exec --yes --package=@vscode/vsce@4.1.1 -- vsce package --no-dependencies --out .artifacts/monodracula-2.3.6-dark-modern-validation.vsix
-$env:VSIX_FILE = (Resolve-Path '.artifacts/monodracula-2.3.6-dark-modern-validation.vsix').Path
+npm exec --yes --package=@vscode/vsce@4.1.1 -- vsce package --no-dependencies --out .artifacts/monodracula-2.3.7-validation.vsix
+$env:VSIX_FILE = (Resolve-Path '.artifacts/monodracula-2.3.7-validation.vsix').Path
 $env:CLEAN_VSIX = '1'
 npm --prefix tests test
 ```
