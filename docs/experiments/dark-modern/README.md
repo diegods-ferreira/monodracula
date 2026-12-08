@@ -33,11 +33,13 @@ code --new-window --user-data-dir "$profile" --extensions-dir "$extensions" --ex
 |---|---:|---:|---|---:|
 | Dark Modern | 152 | 65 | Ativa, 4 seletores | — |
 | MonoMin anterior à integração | 376 | 161 | Ausente | — |
-| MonoMin 2.3.6 e variante experimental | 187 | 161 | Ausente | 29 / 218 / 93 |
+| MonoMin 2.3.6 | 187 | 161 | Ausente | 29 / 218 / 93 |
+| MonoMin vigente e variante experimental | 188 | 161 | Ausente | 29 / 217 / 94 |
 | MonoDracula anterior à integração | 378 | 161 | Ausente | — |
-| MonoDracula 2.3.6 e variante experimental | 187 | 161 | Ausente | 29 / 220 / 80 |
+| MonoDracula 2.3.6 | 187 | 161 | Ausente | 29 / 220 / 80 |
+| MonoDracula vigente e variante experimental | 188 | 161 | Ausente | 29 / 219 / 81 |
 
-As variantes preservam 151 das 152 chaves explícitas do Dark Modern. A omissão de `terminal.inactiveSelectionBackground` recupera o fallback do terminal. As 36 chaves adicionais incluem três decorações do editor, doze cores do workbench, o contorno da ocorrência atual no editor, 16 cores ANSI, o fundo e a seleção do terminal e os dois indicadores da busca no terminal.
+As variantes preservam 151 das 152 chaves explícitas do Dark Modern. A omissão de `terminal.inactiveSelectionBackground` recupera o fallback do terminal. As 36 chaves adicionadas na integração original incluem três decorações do editor, doze cores do workbench, o contorno da ocorrência atual no editor, 16 cores ANSI, o fundo e a seleção do terminal e os dois indicadores da busca no terminal. A correção acrescenta `editor.wordHighlightStrongBackground`, que usa a cor primária de cada tema a 25% de opacidade. O realce foi conferido em ocorrências de leitura e escrita em TypeScript.
 
 - **Abas e superfícies.** A aba ativa usa a superfície do editor. No MonoMin, a faixa conectada e as divisórias usam `#2B2B2B`, com texto inativo de abas e painéis em `#9D9D9D`. As bordas de foco e da aba ativa usam o acento do tema.
 - **Controles e chat.** Botões primários e badges de atividade usam texto escuro sobre amarelo no MonoMin e roxo no MonoDracula. A seleção usa uma camada translúcida. Os comandos de chat usam amarelo ou ciano sobre um fundo derivado do acento.
@@ -66,6 +68,6 @@ O teste do pacote valida os temas e o manifesto byte a byte, confere o aviso MIT
 
 ## Manutenção e decisão
 
-A base fixada e o mapeamento compartilhado tornam as mudanças reproduzíveis. Atualizar a base exige copiar os três arquivos da mesma build, atualizar os hashes e revisar as chaves novas, os valores reutilizados em papéis diferentes e os padrões em tempo de execução. A redução de 376/378 para 187 cores explícitas torna os temas mais dependentes dos fallbacks do workbench nas superfícies que ficaram sem override. [Limites de compatibilidade](../../design-decisions.md#compatibilidade-com-o-vs-code)
+A base fixada e o mapeamento compartilhado tornam as mudanças reproduzíveis. Atualizar a base exige copiar os três arquivos da mesma build, atualizar os hashes e revisar as chaves novas, os valores reutilizados em papéis diferentes e os padrões em tempo de execução. Com 188 cores explícitas, os temas dependem dos fallbacks do workbench nas superfícies que ficaram sem override. [Limites de compatibilidade](../../design-decisions.md#compatibilidade-com-o-vs-code)
 
 As variantes aprovadas foram integradas aos caminhos oficiais na versão 2.3.6. Os fluxos autenticados do chat permanecem fora da validação visual realizada.

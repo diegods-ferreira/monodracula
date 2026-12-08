@@ -67,6 +67,8 @@ for (const contribution of extension.contributes.themes) {
     assert.deepEqual(theme[key], mono[key]);
   }
   const colors = theme.colors;
+  const writeHighlight = 'editor.wordHighlightStrongBackground';
+  assert.equal(colors[writeHighlight], name === 'MonoMin' ? '#F8C66B40' : '#BD93F940');
   assert.deepEqual(difference(darkModern.colors, colors), ['terminal.inactiveSelectionBackground']);
   const ansi = Object.keys(mono.colors).filter(key => key.startsWith('terminal.ansi'));
   assert.equal(ansi.length, 16);
@@ -84,7 +86,7 @@ for (const contribution of extension.contributes.themes) {
     assert(!Object.hasOwn(colors, key), key);
   }
   assert.deepEqual(difference(colors, darkModern.colors),
-    [...syntaxColors, ...keys(workbenchDefaults), ...terminal, ...searchMarkers, 'editor.findMatchBorder'].sort());
+    [...syntaxColors, ...keys(workbenchDefaults), ...terminal, ...searchMarkers, 'editor.findMatchBorder', writeHighlight].sort());
   const originalHues = new Set([...Object.values(mono.colors), ...mono.tokenColors.map(rule => rule.settings.foreground)]
     .filter(Boolean).map(value => value.toLowerCase().slice(0, 7)));
   for (const [key, value] of Object.entries(colors)) {

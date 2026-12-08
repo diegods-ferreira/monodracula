@@ -62,6 +62,8 @@ for (const [name, baseline] of Object.entries(approved.themes)) {
     const original = readJsonc(path.join(experiment, 'originals', name + 'Theme.json'));
     const candidate = readJsonc(path.join(experiment, 'extension/themes', name + 'Experimental.json'));
     assert.equal(candidate.name, name + ' Experimental');
+    const writeHighlight = 'editor.wordHighlightStrongBackground';
+    assert.equal(candidate.colors[writeHighlight], name === 'MonoMin' ? '#F8C66B40' : '#BD93F940');
     assert.deepEqual(actual, { ...candidate, name });
     assert.equal(actual.tokenColors.length, 161);
     assert.deepEqual(actual.tokenColors, original.tokenColors);

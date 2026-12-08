@@ -167,6 +167,7 @@
 		"inputValidation.warningBackground": "#ffab7026",
 		"inputValidation.warningBorder": "#ffab70",
 		"editor.findMatchBorder": "#939293",
+		"editor.wordHighlightStrongBackground": "#F8C66B40",
 		"editorBracketMatch.background": "#1f1f1f",
 		"editorBracketMatch.border": "#888888",
 		"editorWhitespace.foreground": "#1f1f1f",

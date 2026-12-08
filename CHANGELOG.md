@@ -1,3 +1,7 @@
+## 2.3.8
+
+- Replaced the default blue background for write occurrences with each theme's accent at 25% opacity. Read occurrences retain their gray highlight.
+
 ## 2.3.6
 
 - Integrated the Dark Modern workbench hierarchy while preserving the MonoMin and MonoDracula palettes.

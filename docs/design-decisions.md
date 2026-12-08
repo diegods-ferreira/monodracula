@@ -1,4 +1,4 @@
-# Decisões dos temas na versão 2.3.6
+# Decisões dos temas
 
 Os temas oficiais e a fixture de regressão registram os valores aprovados. [MonoMin](../themes/MonoMinTheme.json) · [MonoDracula](../themes/MonoDraculaTheme.json) · [Fixture](../tests/fixtures/approved-themes.json)
 
@@ -7,8 +7,9 @@ Os temas oficiais e a fixture de regressão registram os valores aprovados. [Mon
 - A hierarquia do workbench parte do Dark Modern do VS Code 1.147.0. O gerador fixa as fontes e aplica as paletas Mono por função visual. [Origem e reprodução](experiments/dark-modern/README.md)
 - Os temas são autocontidos, sem `include` e sem `themes/dark-modern-ui.colors.json`.
 - O MonoMin combina superfícies monocromáticas com o amarelo `#F8C66B` nos estados de interação aprovados. O MonoDracula mantém sua paleta e o acento roxo `#BD93F9`.
-- Cada tema tem 187 chaves de cor explícitas. As demais cores dependem dos padrões do VS Code e das contribuições instaladas.
-- O manifesto registra ambos os temas como `vs-dark` na versão `2.3.6`.
+- Cada tema tem 188 chaves de cor explícitas. As demais cores dependem dos padrões do VS Code e das contribuições instaladas.
+- O manifesto registra ambos os temas como `vs-dark`.
+- As ocorrências de escrita usam a cor primária a 25% de opacidade em `editor.wordHighlightStrongBackground` (`#F8C66B40` no MonoMin e `#BD93F940` no MonoDracula). O alfa `40` mantém o texto legível sobre os acentos mais claros que o azul padrão. As ocorrências de leitura e textuais conservam o realce cinza do VS Code.
 
 ## Syntax highlighting
 
@@ -54,7 +55,7 @@ Cada tema mantém 161 regras TextMate, incluindo ordem, scopes, foregrounds e es
 | Instalação | `engines.vscode: ^1.49.0` declara instalação a partir da 1.49.0 dentro da série 1.x. O pacote é declarativo e contém os dois temas autocontidos. A instalação e a ativação do VSIX na 1.49.0 não foram executadas. |
 | Aparência | A 1.49.0 registra as cores ANSI, o fundo, o texto e a seleção do terminal. As abas conectadas modernas, as cores de chat e os indicadores de busca do terminal dependem de componentes mais recentes. O terminal como aba de editor chegou na 1.58 e os destaques de ocorrências no terminal na 1.66. A validação visual desta integração cobre a 1.147.0. |
 
-A comparação estática com a tag `1.49.0` encontrou 151 dos 187 IDs atuais nos registros de cores do código, na tabela ANSI ou nas contribuições das extensões embutidas. Entre os 36 sem registro localizado estão `editorGroupHeader.connectedTabsBackground`, os IDs numerados das guias de indentação, `terminal.findMatchBorder` e `terminalOverviewRuler.findMatchForeground`. Isso limita a reprodução desses estados. É uma comparação de registros, não um teste de renderização.
+A comparação estática dos temas 2.3.6 com a tag `1.49.0` encontrou 151 dos 187 IDs daquela versão nos registros de cores do código, na tabela ANSI ou nas contribuições das extensões embutidas. Entre os 36 sem registro localizado estão `editorGroupHeader.connectedTabsBackground`, os IDs numerados das guias de indentação, `terminal.findMatchBorder` e `terminalOverviewRuler.findMatchForeground`. Isso limita a reprodução desses estados. É uma comparação de registros, não um teste de renderização.
 
 O mínimo declarado permanece em `^1.49.0` na 2.3.6. O código histórico sustenta a expectativa de carregamento básico, com aparência reduzida. A evidência disponível não confirma instalação ou fidelidade visual na versão mínima. Para uma versão futura, escolha o mínimo após testar a versão mais antiga que cubra a experiência que o projeto pretende oferecer. Se o requisito passar a incluir a aparência validada das abas conectadas em editores e painéis, a 1.147.0 é a referência testada.
 

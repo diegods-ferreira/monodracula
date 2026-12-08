@@ -7,7 +7,7 @@
   "themes": {
     "MonoMin": {
       "file": "themes/MonoMinTheme.json",
-      "sha256": "d0232c595418d02c6ab46fbc5a3090f86914b63ec9d46307005c6329fe135819",
+      "sha256": "f8505f29bdf90c929f6f0c5a42d9521ff2712ff5fdb0616779567060c4377635",
       "theme": {
         "$schema": "vscode://schemas/color-theme",
         "name": "MonoMin",
@@ -177,6 +177,7 @@
           "inputValidation.warningBackground": "#ffab7026",
           "inputValidation.warningBorder": "#ffab70",
           "editor.findMatchBorder": "#939293",
+          "editor.wordHighlightStrongBackground": "#F8C66B40",
           "editorBracketMatch.background": "#1f1f1f",
           "editorBracketMatch.border": "#888888",
           "editorWhitespace.foreground": "#1f1f1f",
@@ -1446,7 +1447,7 @@
     },
     "MonoDracula": {
       "file": "themes/MonoDraculaTheme.json",
-      "sha256": "39386cf67ef3ee153db95b68a01c8d0c90c199918dfe48a998c2b8df25ad1648",
+      "sha256": "48c00eba4d045c14228cc680838a894530464e3a91c98a40d08bb8748ea84ca0",
       "theme": {
         "$schema": "vscode://schemas/color-theme",
         "name": "MonoDracula",
@@ -1616,6 +1617,7 @@
           "inputValidation.warningBackground": "#ffb86c26",
           "inputValidation.warningBorder": "#ffb86c",
           "editor.findMatchBorder": "#ffb86c",
+          "editor.wordHighlightStrongBackground": "#BD93F940",
           "editorBracketMatch.background": "#282a36",
           "editorBracketMatch.border": "#6272a4",
           "editorWhitespace.foreground": "#5b595c",

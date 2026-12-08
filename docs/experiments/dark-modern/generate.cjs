@@ -145,6 +145,7 @@ function generate(name, darkModern) {
   // A dark fill keeps low-luminance syntax readable. The edge makes the current
   // hit distinguishable without lifting the fill behind comments.
   colors['editor.findMatchBorder'] = palette.findEdge;
+  colors['editor.wordHighlightStrongBackground'] = tint(accent, '40').toUpperCase();
   for (const key of syntaxColors) colors[key] = c[key];
   delete colors['terminal.inactiveSelectionBackground'];
   for (const [key, value] of Object.entries(c)) {

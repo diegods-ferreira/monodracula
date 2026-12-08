@@ -1,6 +1,6 @@
 # Documentação permanente — MonoMin e MonoDracula
 
-Documentação dos temas oficiais da versão 2.3.6. Cada tema define 187 cores e 161 regras TextMate.
+Documentação dos temas oficiais. Cada tema define 188 cores explícitas e 161 regras TextMate.
 
 - As decisões vigentes incluem as cores aprovadas, os fallbacks e os limites de compatibilidade. [Decisões dos temas](design-decisions.md)
 - Os testes permanentes verificam os temas, o manifesto e o conteúdo do VSIX. [Validação](validation.md)
